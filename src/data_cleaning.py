@@ -13,6 +13,19 @@ def head(df):
     print(df.head())
 def tail(df):
     print(df.tail())
+def rename_headers(df):
+    df.rename(columns={
+    'የገቢያ ቦታ': 'Market_Location',
+    'Crop Variety': 'Crop_Variety',
+    'የአምራች ዝቅተኛ':'Producer_price_low',
+    'የአምራች ከፍተኛ':'Producer_price_high',
+    'የጅምላ ዝቅተኛ':'Wholesale_price_low',
+    'የጅምላ ከፍተኛ':'Wholesale_price_high',
+    'የችርቻሮ ዝቅተኛ':'Retail_price_low',
+    'የችርቻሮ ከፍተኛ':'Retail_price_high',
+    'መጠን':'Volume',
+    'የተሰበሰበበት ቀን':'Date'
+    }, inplace=True)
 def drop_empty_values(df):
     df.dropna(inplace = True)
     print(df.head())
