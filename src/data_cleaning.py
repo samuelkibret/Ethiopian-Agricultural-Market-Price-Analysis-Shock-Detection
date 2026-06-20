@@ -1,0 +1,28 @@
+import pandas as pd
+import numpy as np
+import os
+
+def load_data(filepath):
+    df = pd.read_csv(filepath)
+    return df
+def shape_data(df):
+    print(df.shape)
+def data_type(df):
+    print(df.dtypes)
+def head(df):
+    print(df.head())
+def tail(df):
+    print(df.tail())
+def drop_empty_values(df):
+    df.dropna(inplace = True)
+    print(df.head())
+def missing_values(df):
+    pass
+def duplicates(df):
+    print(df.duplicated())
+def remove_duplicates(df):
+    df.drop_duplicates(inplace = True)
+def unique_values(df):
+    print(df.nunique)    
+def summary_statistics(df):
+    df.describe()
