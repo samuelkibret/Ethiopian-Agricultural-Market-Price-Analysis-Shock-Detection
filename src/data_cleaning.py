@@ -39,3 +39,15 @@ def unique_values(df):
     print(df.nunique)    
 def summary_statistics(df):
     df.describe()
+def fix_data_type(df):
+    if 'Date' in df.columns:
+        df['Date'] = pd.to_datetime(df['Date'], errors = 'coerce')
+def handle_zeros_to_NaN(df):
+    numerical_column = [
+        'Producer_price_low', 'Producer_price_high',
+        'Wholesale_price_low', 'Wholesale_price_high',
+        'Retail_price_low', 'Retail_price_high'
+    ]
+    for column in numerical_column:
+        if column in df.columns:
+           df[column] = df[column].replace(0, np.nan)
